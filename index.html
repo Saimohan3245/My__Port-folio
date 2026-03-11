@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Mohan Ganganapalli | Java Full Stack Developer</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins + Inter -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f9f0ff 0%, #e1f2fe 100%);
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            backdrop-filter: blur(2px);
+        }
+
+        /* glassmorphism base */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -10px rgba(0, 80, 120, 0.2), 0 8px 20px rgba(255, 190, 200, 0.3);
+            padding: 2rem 2.2rem;
+            transition: all 0.25s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 25px 45px -8px rgba(236, 72, 153, 0.25), 0 10px 25px -5px rgba(56, 189, 248, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* main container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        /* section titles */
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.8rem;
+            display: inline-block;
+            background: linear-gradient(130deg, #db2777, #0284c7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border-bottom: 3px solid rgba(219, 39, 119, 0.3);
+            padding-bottom: 0.4rem;
+        }
+
+        /* navigation */
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem 1.8rem;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 4rem;
+            padding: 0.9rem 2.2rem;
+            border: 1px solid rgba(255, 220, 240, 0.6);
+            margin-bottom: 0.8rem;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar a {
+            font-weight: 500;
+            text-decoration: none;
+            color: #1e293b;
+            padding: 0.4rem 1rem;
+            border-radius: 3rem;
+            transition: 0.2s;
+            background: transparent;
+            font-size: 1.05rem;
+        }
+
+        .navbar a:hover {
+            background: linear-gradient(120deg, rgba(236, 72, 153, 0.2), rgba(14, 165, 233, 0.2));
+            color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        /* profile header */
+        .profile-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .profile-avatar {
+            flex-shrink: 0;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 30px -8px #ec489a45, 0 0 0 4px #38bdf880;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #cbd5e1;
+            display: block;
+        }
+
+        .avatar-fallback {
+            font-size: 5rem;
+            color: #2c3e50;
+            background: linear-gradient(145deg, #fbcfe8, #bae6fd);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .intro-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(145deg, #1e1b4b, #831843);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge {
+            background: rgba(255, 255, 240, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 500;
+            border: 1px solid white;
+            color: #075985;
+            display: inline-block;
+            margin: 0.75rem 0 0.5rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.8rem 0 0.5rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.3);
+            color: #1e293b;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ec489a, #38bdf8);
+            color: white;
+            border: none;
+            box-shadow: 0 10px 20px -8px #db2777;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #db2777, #0284c7);
+            transform: scale(1.02);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: #ec489a;
+        }
+
+        /* skills with progress bars */
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-item {
+            flex: 1 0 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .skill-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .skill-label i {
+            font-size: 1.4rem;
+            width: 28px;
+            color: #be185d;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.5);
+            height: 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #ec489a, #38bdf8);
+        }
+
+        /* skill widths (based on updated resume) */
+        .skill-java .progress-fill {
+            width: 88%;
+        }
+
+        .skill-html .progress-fill {
+            width: 90%;
+        }
+
+        .skill-css .progress-fill {
+            width: 85%;
+        }
+
+        .skill-mysql .progress-fill {
+            width: 85%;
+        }
+
+        .skill-testing .progress-fill {
+            width: 85%;
+        }
+
+        .skill-spring .progress-fill {
+            width: 80%;
+        }
+
+        .skill-react .progress-fill {
+            width: 75%;
+        }
+
+        .skill-js .progress-fill {
+            width: 70%;
+        }
+
+        .skill-python .progress-fill {
+            width: 60%;
+        }
+
+        .skill-docker .progress-fill {
+            width: 60%;
+        }
+
+        /* projects grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: 0.2s;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #86198f;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid white;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+
+        .project-links a:hover {
+            border-bottom-color: #ec489a;
+        }
+
+        /* contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info i {
+            width: 28px;
+            color: #db2777;
+            font-size: 1.3rem;
+        }
+
+        .contact-info p {
+            margin: 1rem 0;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 2rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #ec489a;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+        }
+
+        .contact-form button {
+            background: linear-gradient(135deg, #ec489a, #38bdf8);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* resume downloads */
+        .resume-downloads {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .resume-link {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            border: 2px solid white;
+            text-decoration: none;
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .resume-link:hover {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: #ec489a;
+        }
+
+        .github-highlight {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .profile-row {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .intro-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar a {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            .resume-downloads {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 450px) {
+            body {
+                padding: 1rem;
+            }
+
+            .glass-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#internship">Experience</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <!-- HOME -->
+        <section id="home" class="glass-card">
+            <div class="profile-row">
+                <div class="profile-avatar">
+                    <!-- profile photo placeholder -->
+                    <div class="avatar-fallback">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                <div class="intro-text">
+                    <h1>Sai Mohan Ganganapalli</h1>
+                    <div class="badge"><i class="fas fa-code"></i> Java Full Stack Developer</div>
+                    <p style="max-width: 600px; font-size: 1.15rem; color: #164863;">
+                        Passionate and motivated Java Full Stack Developer with hands-on experience in Java, Spring
+                        Boot, React.js, MySQL, and software testing.
+                        Completed internships at Palle Technologies and Zidio Development, building real-world projects
+                        like Enterprise Expense Management System.
+                    </p>
+                    <div class="btn-group">
+                        <a href="#projects" class="btn btn-primary"><i class="fas fa-arrow-down"></i> View Projects</a>
+                        <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="glass-card">
+            <h2 class="section-title">📄 About Me</h2>
+            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <p><i class="fas fa-map-pin" style="color:#db2777;"></i> <strong>From:</strong> Moturu, Andhra Pradesh,
+                    India — currently in Bengaluru</p>
+                <p><i class="fas fa-graduation-cap" style="color:#0284c7;"></i> <strong>B.Tech in Information
+                        Technology</strong> — Sir C R Reddy College of Engineering, Eluru (2019–2023)</p>
+                <p><i class="fas fa-bullseye" style="color:#be185d;"></i> <strong>Objective:</strong> To build scalable
+                    web applications and ensure software quality through effective testing and automation.</p>
+                <p><i class="fas fa-briefcase"></i> <strong>Internships:</strong> Java Full Stack Intern at Palle
+                    Technologies (Apr 2025) · Full Stack Developer Intern at Zidio Development (Jan–Mar 2025).</p>
+                <p>Passionate about backend development, microservices, and creating practical software solutions.</p>
+            </div>
+        </section>
+
+        <!-- SKILLS (expanded from both resumes) -->
+        <section id="skills" class="glass-card">
+            <h2 class="section-title">⚙️ Technical Skills</h2>
+            <div class="skill-tags">
+                <!-- core -->
+                <div class="skill-item skill-java"><span class="skill-label"><i class="fab fa-java"></i> Java</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-spring"><span class="skill-label"><i class="fas fa-leaf"></i> Spring
+                        Boot</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-react"><span class="skill-label"><i class="fab fa-react"></i>
+                        React.js</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-html"><span class="skill-label"><i class="fab fa-html5"></i> HTML</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-css"><span class="skill-label"><i class="fab fa-css3-alt"></i> CSS</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-js"><span class="skill-label"><i class="fab fa-js"></i> JavaScript</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-mysql"><span class="skill-label"><i class="fas fa-database"></i>
+                        MySQL</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-testing"><span class="skill-label"><i class="fas fa-check-double"></i>
+                        Manual Testing</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-python"><span class="skill-label"><i class="fab fa-python"></i> Python
+                        (Basics)</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-docker"><span class="skill-label"><i class="fab fa-docker"></i>
+                        Docker/K8s</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem;">
+                <span class="github-highlight"><i class="fas fa-tools"></i> JIRA · Postman · Git · Maven · Selenium ·
+                    Agile/Scrum</span>
+            </div>
+        </section>
+
+        <!-- PROJECTS (3 projects: Enterprise Expense + Student Management + Fuel Consumption) -->
+        <section id="projects" class="glass-card">
+            <h2 class="section-title">📁 Projects</h2>
+            <div class="project-grid">
+                <!-- Enterprise Expense Management System (featured) -->
+                <div class="project-card">
+                    <h3>Enterprise Expense Management</h3>
+                    <p>Track employee travel, food, and accommodation expenses. Full-stack app with React, Spring Boot,
+                        MySQL. Built at Zidio Development.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">React.js</span><span class="tech-badge">Spring Boot</span><span
+                            class="tech-badge">MySQL</span><span class="tech-badge">Microservices</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Saimohan3245" target="_blank"><i class="fab fa-github"></i> Repo</a>
+                        <a href="#"><i class="fas fa-external-link-alt"></i> Live</a>
+                    </div>
+                </div>
+                <!-- Student Management System (from resume) -->
+                <div class="project-card">
+                    <h3>Student Management System</h3>
+                    <p>Backend REST APIs for student records (CRUD). Tested with Postman, integrated MySQL, functional
+                        testing validated.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Java</span><span class="tech-badge">Spring Boot</span><span
+                            class="tech-badge">MySQL</span><span class="tech-badge">Postman</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Saimohan3245" target="_blank"><i class="fab fa-github"></i> Repo</a>
+                    </div>
+                </div>
+                <!-- Fuel Consumption Prediction (from docx) -->
+                <div class="project-card">
+                    <h3>Fuel Consumption Prediction</h3>
+                    <p>ML model (SVR) to predict fleet fuel consumption, optimize efficiency, and detect fraud.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Python</span><span class="tech-badge">Machine Learning</span><span
+                            class="tech-badge">SVR</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Saimohan3245" target="_blank"><i class="fab fa-github"></i> Repo</a>
+                    </div>
+                </div>
+            </div>
+            <!-- GitHub profile link with highlight -->
+            <div
+                style="margin-top: 2.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; justify-content: center;">
+                <a href="https://github.com/Saimohan3245" target="_blank"
+                    style="font-weight: 600; background: rgba(255,255,255,0.3); padding: 0.7rem 2rem; border-radius: 40px; text-decoration: none; color:#1e293b; font-size: 1.2rem;">
+                    <i class="fab fa-github"></i> github.com/Saimohan3245
+                </a>
+                <span style="color:#374151;"><i class="fas fa-star"></i> Student Management · Expense System · ML</span>
+            </div>
+        </section>
+
+        <!-- INTERNSHIP EXPERIENCE -->
+        <section id="internship" class="glass-card">
+            <h2 class="section-title">🧑‍💻 Experience</h2>
+            <div style="display: flex; flex-direction: column; gap: 1.8rem;">
+                <div>
+                    <h3 style="color:#be185d;"><i class="fas fa-laptop-code"></i> Palle Technologies, Bangalore — Java
+                        Full Stack Intern (Apr 2025)</h3>
+                    <p>Developing full‑stack apps with Spring Boot & React.js; building REST APIs; Agile sprints;
+                        exposure to CI/CD and AWS.</p>
+                </div>
+                <div>
+                    <h3 style="color:#0284c7;"><i class="fas fa-building"></i> Zidio Development — Full Stack Developer
+                        Intern (Jan 2025 – Mar 2025)</h3>
+                    <p>Designed backend modules with Spring Boot, integrated MySQL, optimized queries; microservice
+                        architecture; API testing with Postman, UI testing with Selenium.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS (from both resumes) -->
+        <section id="certifications" class="glass-card">
+            <h2 class="section-title">📜 Certifications</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem;">
+                <span class="github-highlight"><i class="fas fa-certificate"></i> Manual Testing for Complete
+                    Beginners</span>
+                <span class="github-highlight"><i class="fas fa-certificate"></i> SQL Programming - Complete
+                    Introduction</span>
+                <span class="github-highlight"><i class="fas fa-certificate"></i> Java Full Stack Development – Naresh
+                    IT</span>
+                <span class="github-highlight"><i class="fas fa-certificate"></i> Beginner's Guide to Cyber
+                    Security</span>
+                <span class="github-highlight"><i class="fas fa-certificate"></i> Advanced Python Programming
+                    (Workshop)</span>
+                <span class="github-highlight"><i class="fas fa-certificate"></i> Web Dev Bootcamp + Hackathon</span>
+            </div>
+        </section>
+
+        <!-- RESUME DOWNLOAD (both PDF and DOCX) -->
+        <section id="resume" class="glass-card" style="text-align: center;">
+            <h2 class="section-title">📎 Resume</h2>
+            <div class="resume-downloads">
+                <!-- PDF version (from the first file) -->
+                <a href="Sai_Mohan_Resume-32.pdf" class="resume-link" download="Sai_Mohan_Ganganapalli_Resume.pdf">
+                    <i class="fas fa-file-pdf" style="color:#db2777;"></i> Download PDF
+                </a>
+                <!-- DOCX version (from the second file) -->
+                <a href="Resume-S_Mohan.docx" class="resume-link" download="Sai_Mohan_Resume.docx">
+                    <i class="fas fa-file-word" style="color:#0284c7;"></i> Download DOCX
+                </a>
+            </div>
+            <p style="margin-top: 0.5rem;">SDET / Java Full Stack – includes education, internships, projects,
+                certifications.</p>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="glass-card">
+            <h2 class="section-title">📬 Contact</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p><i class="fas fa-phone-alt"></i> <strong>Phone:</strong> +91-9391315935</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email:</strong> saimohansm32@gmail.com</p>
+                    <p><i class="fab fa-linkedin"></i> <strong>LinkedIn:</strong> <a
+                            href="https://www.linkedin.com/in/sai-mohan-ganganapalli-24403b310"
+                            target="_blank">sai-mohan-ganganapalli</a></p>
+                    <p><i class="fab fa-github"></i> <strong>GitHub:</strong> <a href="https://github.com/Saimohan3245"
+                            target="_blank">Saimohan3245</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Bengaluru, India</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <textarea rows="3" placeholder="Your message..."></textarea>
+                        <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- footer -->
+        <div
+            style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.25); border-radius: 4rem; backdrop-filter: blur(5px);">
+            <p style="color: #374151;">© 2025 Sai Mohan Ganganapalli — Java Full Stack Developer</p>
+        </div>
+    </div>
+</body>
+
+</html>
